@@ -31,11 +31,30 @@ a.go{display:inline-block;margin:8px;padding:8px 16px;background:#6b4428;color:#
 h1,h2,h3,strong{font-weight:400;font-synthesis:none}
 .cloth strong{font-size:16px;line-height:1.5;letter-spacing:.04em}
 .spine.fold{width:28px;height:110px;background:#f6ecd9;color:#2b1d14;justify-content:center}
+#owl{position:fixed;right:12px;bottom:12px;width:70px;height:77px;padding:0;border:0;background:none;cursor:pointer;z-index:5;filter:drop-shadow(0 4px 6px #000a)}
+#owl[hidden]{display:none}
+#owl svg{width:100%;height:100%;display:block;transition:transform .2s}
+#owl:hover svg{transform:translateY(-4px) rotate(-4deg)}
+#owl .awake,#owl[aria-pressed="true"] .asleep{display:none}
+#owl[aria-pressed="true"] .awake{display:inline}
+main{padding-bottom:110px}
 </style></head><body><main>
 <h1>我的書房</h1><div id="info">載入中…</div>
 <div class="bar"><input id="q" type="search" placeholder="搜尋書名或作者" aria-label="搜尋書名或作者">
 <select id="s" aria-label="排序方式"><option value="">試算表順序</option><option value="title">依書名</option><option value="author">依作者</option><option value="new">最近讀完</option></select></div>
 <div id="lib"></div></main>
+<button id="owl" type="button" aria-pressed="false" aria-label="顯示借閱書櫃" title="借閱書櫃" hidden>
+<svg viewBox="0 0 100 110" aria-hidden="true">
+<path d="M20 30 L16 6 L38 20 Q50 16 62 20 L84 6 L80 30 Q92 50 86 76 Q76 101 50 101 Q24 101 14 76 Q8 50 20 30Z" fill="#9a7658" stroke="#3a2417" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="50" cy="75" rx="23" ry="23" fill="#ecdcc0"/>
+<path d="M39 66l5 5 5-5M52 66l5 5 5-5M45 78l5 5 5-5" fill="none" stroke="#9a7658" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M16 55 Q10 78 27 90 Q31 72 25 57Z M84 55 Q90 78 73 90 Q69 72 75 57Z" fill="#765540"/>
+<circle cx="34" cy="41" r="17" fill="#f6ecd9"/><circle cx="66" cy="41" r="17" fill="#f6ecd9"/>
+<g class="awake"><circle cx="35" cy="42" r="8" fill="#2b1d14"/><circle cx="65" cy="42" r="8" fill="#2b1d14"/><circle cx="38" cy="39" r="2.6" fill="#fff"/><circle cx="68" cy="39" r="2.6" fill="#fff"/></g>
+<path class="asleep" d="M26 42q8 8 16 0M58 42q8 8 16 0" fill="none" stroke="#2b1d14" stroke-width="3" stroke-linecap="round"/>
+<path d="M50 49l-7 7 7 9 7-9Z" fill="#d99a3d"/>
+<path d="M36 101v6M42 101v6M58 101v6M64 101v6" stroke="#d99a3d" stroke-width="4" stroke-linecap="round"/>
+</svg></button>
 <dialog id="d"></dialog>
 <script>
 const CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vTn2saSZeR5FYOYEksMvQWFon-rDc8SXUSEay4Iswq3UTLN_qtQFwXLZbImkVn1XW2jH4JwzxNSSGBy/pub?gid=0&single=true&output=csv";
@@ -58,6 +77,7 @@ if(!S.has(k)){const g=[];S.set(k,g);out.push(g)}S.get(k).push(b)}
 for(const g of S.values())g.sort((a,b)=>vol(a)==vol(b)?0:vol(a)-vol(b));
 return out}
 const toggled=new Set();
+let showLoan=false;const loan=k=>(k||"").includes("借");
 const web=u=>/^https?:\/\//i.test(u||"");
 const days=b=>{const s=time(b["開始閱讀日期"]);if(!s)return 0;const e=time(b["結束閱讀日期"])||Date.now();return Math.max(1,Math.round((e-s)/864e5)+1)};
 const width=b=>{const d=days(b);return d?Math.round(30+Math.min(1,Math.log(d)/Math.log(60))*30):36};
@@ -86,7 +106,8 @@ const G=new Map();for(const b of books){const k=b["書櫃"]||"未分類";if(!G.h
 for(const b of list)G.get(b["書櫃"]||"未分類").push(b);
 const rank=k=>k=="正在看"?0:k=="未分類"?2:1;
 const lib=$("lib");lib.textContent="";
-for(const [k,v] of [...G].sort((a,b)=>rank(a[0])-rank(b[0]))){if(!v.length)continue;
+const has=[...G.keys()].some(loan),o=$("owl");o.hidden=!has;o.setAttribute("aria-pressed",showLoan);o.setAttribute("aria-label",showLoan?"隱藏借閱書櫃":"顯示借閱書櫃");
+for(const [k,v] of [...G].sort((a,b)=>rank(a[0])-rank(b[0]))){if(!v.length||loan(k)&&!showLoan)continue;
 const c=el("div","case"),sh=el("div","shelf");
 for(const u of units(v).flatMap(g=>{if(g.length<2)return[{g}];const id=k+"|"+g[0]["系列"],openNow=g.some(b=>yes(b["展開"]))!=toggled.has(id);
 return openNow?[{g,id,fold:true},...g.map(b=>({g:[b]}))]:[{g,id}]})){const g=u.g,flip=()=>{toggled.has(u.id)?toggled.delete(u.id):toggled.add(u.id);render()};
@@ -98,7 +119,8 @@ t.style.cssText=`width:${w}px;height:${180+h%27}px;background-color:${color(b)}`
 t.append(el("span","",name),el("small","",many?"共"+g.length+"冊":b["作者"]))}
 slot.append(t);sh.append(slot)}
 c.append(sh);lib.append(el("h2","",k+"（"+v.length+"）"),c)}
-if(!list.length)lib.textContent="找不到符合的書。"}
+if(!list.some(b=>showLoan||!loan(b["書櫃"])))lib.textContent="找不到符合的書。"}
+$("owl").onclick=()=>{showLoan=!showLoan;render();if(showLoan){const h=[...document.querySelectorAll("#lib h2")].find(x=>loan(x.textContent));if(h)h.scrollIntoView({behavior:"smooth"})}};
 $("q").oninput=$("s").onchange=render;
 fetch(CSV,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Google 回應代碼 "+r.status);return r.text()}).then(t=>{const a=parse(t).filter(b=>b["書名"]);if(!a.length)throw new Error("讀到內容，但找不到「書名」欄，請檢查第一列");books=a;$("info").textContent="共 "+a.length+" 本"}).catch(e=>{books=BACKUP;const why=e.name=="TypeError"?"瀏覽器無法連線到試算表":e.message;$("info").textContent="共 "+BACKUP.length+" 本（目前讀不到試算表，顯示 2026/12/26 的備份）。原因："+why+"。開啟方式："+location.protocol}).finally(render);
 </script></body></html>
