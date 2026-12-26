@@ -30,6 +30,7 @@ dialog p{margin:6px 0;font-size:14px}
 a.go{display:inline-block;margin:8px;padding:8px 16px;background:#6b4428;color:#fff;border-radius:6px;text-decoration:none}
 h1,h2,h3,strong{font-weight:400;font-synthesis:none}
 .cloth strong{font-size:16px;line-height:1.5;letter-spacing:.04em}
+.spine.fold{width:28px;height:110px;background:#f6ecd9;color:#2b1d14;justify-content:center}
 </style></head><body><main>
 <h1>我的書房</h1><div id="info">載入中…</div>
 <div class="bar"><input id="q" type="search" placeholder="搜尋書名或作者" aria-label="搜尋書名或作者">
@@ -49,7 +50,14 @@ const h=(R.shift()||[]).map(x=>x.trim());return R.map(x=>Object.fromEntries(h.ma
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const hash=s=>[...s].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
 const colors=["#7d6460","#5f6d64","#5d6677","#7a6c55","#6c5d69","#5b6d70","#7f6d5c","#68695d"];
-const color=b=>colors[hash(b["書名"])%colors.length];
+const color=b=>colors[hash(b["系列"]||b["書名"])%colors.length];
+const yes=v=>/^(true|是|v)$/i.test(v||"");
+const vol=b=>{const n=parseFloat(b["集數"]);return isNaN(n)?Infinity:n};
+function units(v){const S=new Map(),out=[];for(const b of v){const k=b["系列"];if(!k){out.push([b]);continue}
+if(!S.has(k)){const g=[];S.set(k,g);out.push(g)}S.get(k).push(b)}
+for(const g of S.values())g.sort((a,b)=>vol(a)==vol(b)?0:vol(a)-vol(b));
+return out}
+const toggled=new Set();
 const web=u=>/^https?:\/\//i.test(u||"");
 const days=b=>{const s=time(b["開始閱讀日期"]);if(!s)return 0;const e=time(b["結束閱讀日期"])||Date.now();return Math.max(1,Math.round((e-s)/864e5)+1)};
 const width=b=>{const d=days(b);return d?Math.round(30+Math.min(1,Math.log(d)/Math.log(60))*30):36};
@@ -80,9 +88,14 @@ const rank=k=>k=="正在看"?0:k=="未分類"?2:1;
 const lib=$("lib");lib.textContent="";
 for(const [k,v] of [...G].sort((a,b)=>rank(a[0])-rank(b[0]))){if(!v.length)continue;
 const c=el("div","case"),sh=el("div","shelf");
-for(const b of v){const slot=el("div","slot"),face=/^(true|是|v)$/i.test(b["展示"]),t=el("button",face?"face":"spine");
-t.title=b["書名"];t.setAttribute("aria-label",b["書名"]+" "+b["作者"]);t.onclick=()=>open(b);
-if(face)t.append(cover(b));else{const h=hash(b["書名"]);t.style.cssText=`width:${width(b)}px;height:${180+h%27}px;background-color:${color(b)}`;tint(t,b);t.append(el("span","",b["書名"]),el("small","",b["作者"]))}
+for(const u of units(v).flatMap(g=>{if(g.length<2)return[{g}];const id=k+"|"+g[0]["系列"],openNow=g.some(b=>yes(b["展開"]))!=toggled.has(id);
+return openNow?[{g,id,fold:true},...g.map(b=>({g:[b]}))]:[{g,id}]})){const g=u.g,flip=()=>{toggled.has(u.id)?toggled.delete(u.id):toggled.add(u.id);render()};
+if(u.fold){const slot=el("div","slot"),t=el("button","spine fold");t.setAttribute("aria-label","收合"+g[0]["系列"]);t.title="收合"+g[0]["系列"];t.append(el("span","","◂ 收合"));t.onclick=flip;slot.append(t);sh.append(slot);continue}
+const b=g[0],many=g.length>1,slot=el("div","slot"),face=!many&&yes(b["展示"]),t=el("button",face?"face":"spine");
+const name=many?b["系列"]:b["書名"];t.title=name;t.setAttribute("aria-label",many?name+" 共"+g.length+"冊":name+" "+b["作者"]);t.onclick=many?flip:()=>open(b);
+if(face)t.append(cover(b));else{const k=b["系列"]||b["書名"],h=hash(k),w=many?Math.min(84,42+g.length*3):width(b);
+t.style.cssText=`width:${w}px;height:${180+h%27}px;background-color:${color(b)}`;tint(t,b);
+t.append(el("span","",name),el("small","",many?"共"+g.length+"冊":b["系列"]&&b["集數"]?b["集數"]:b["作者"]))}
 slot.append(t);sh.append(slot)}
 c.append(sh);lib.append(el("h2","",k+"（"+v.length+"）"),c)}
 if(!list.length)lib.textContent="找不到符合的書。"}
