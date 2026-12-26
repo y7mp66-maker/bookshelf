@@ -95,7 +95,7 @@ const b=g[0],many=g.length>1,slot=el("div","slot"),face=!many&&yes(b["展示"]),
 const name=many?b["系列"]:b["書名"];t.title=name;t.setAttribute("aria-label",many?name+" 共"+g.length+"冊":name+" "+b["作者"]);t.onclick=many?flip:()=>open(b);
 if(face)t.append(cover(b));else{const k=b["系列"]||b["書名"],h=hash(k),w=many?Math.min(84,42+g.length*3):width(b);
 t.style.cssText=`width:${w}px;height:${180+h%27}px;background-color:${color(b)}`;tint(t,b);
-t.append(el("span","",name),el("small","",many?"共"+g.length+"冊":b["系列"]&&b["集數"]?b["集數"]:b["作者"]))}
+t.append(el("span","",name),el("small","",many?"共"+g.length+"冊":b["作者"]))}
 slot.append(t);sh.append(slot)}
 c.append(sh);lib.append(el("h2","",k+"（"+v.length+"）"),c)}
 if(!list.length)lib.textContent="找不到符合的書。"}
