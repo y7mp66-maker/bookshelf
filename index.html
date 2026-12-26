@@ -31,10 +31,11 @@ a.go{display:inline-block;margin:8px;padding:8px 16px;background:#6b4428;color:#
 h1,h2,h3,strong{font-weight:400;font-synthesis:none}
 .cloth strong{font-size:16px;line-height:1.5;letter-spacing:.04em}
 .spine.fold{width:28px;height:110px;background:#f6ecd9;color:#2b1d14;justify-content:center}
-#owl{position:fixed;right:12px;bottom:12px;width:70px;height:77px;padding:0;border:0;background:none;cursor:pointer;z-index:5;filter:drop-shadow(0 4px 6px #000a)}
+#owl{position:fixed;right:0;bottom:12px;width:96px;height:90px;padding:0;border:0;background:none;cursor:pointer;z-index:5;filter:drop-shadow(0 4px 6px #000a)}
 #owl[hidden]{display:none}
 #owl svg{width:100%;height:100%;display:block;transition:transform .2s}
-#owl:hover svg{transform:translateY(-4px) rotate(-4deg)}
+#owl:hover svg{transform:translateY(-3px)}
+@media (min-width:1220px){#owl{right:auto;left:calc(50% + 484px);width:117px;height:110px}#owl .branch{transform:translateX(110px) scaleX(-1)}}
 #owl .awake,#owl[aria-pressed="true"] .asleep{display:none}
 #owl[aria-pressed="true"] .awake{display:inline}
 main{padding-bottom:110px}
@@ -44,7 +45,8 @@ main{padding-bottom:110px}
 <select id="s" aria-label="排序方式"><option value="">試算表順序</option><option value="title">依書名</option><option value="author">依作者</option><option value="new">最近讀完</option></select></div>
 <div id="lib"></div></main>
 <button id="owl" type="button" aria-pressed="false" aria-label="顯示借閱書櫃" title="借閱書櫃" hidden>
-<svg viewBox="0 0 100 110" aria-hidden="true">
+<svg viewBox="-10 0 130 122" aria-hidden="true">
+<g class="branch"><path d="M122 100 C92 103 60 108 -6 107" fill="none" stroke="#7a4f30" stroke-width="9" stroke-linecap="round"/><path d="M98 103 q6 12 18 14 M14 107 q-8 -6 -12 -14" fill="none" stroke="#7a4f30" stroke-width="4" stroke-linecap="round"/><path d="M118 118q-12 6 -19-4q11-8 19 4ZM1 92q-13-2-11-15q13 2 11 15Z" fill="#6f8260"/></g>
 <path d="M20 30 L16 6 L38 20 Q50 16 62 20 L84 6 L80 30 Q92 50 86 76 Q76 101 50 101 Q24 101 14 76 Q8 50 20 30Z" fill="#9a7658" stroke="#3a2417" stroke-width="3" stroke-linejoin="round"/>
 <ellipse cx="50" cy="75" rx="23" ry="23" fill="#ecdcc0"/>
 <path d="M39 66l5 5 5-5M52 66l5 5 5-5M45 78l5 5 5-5" fill="none" stroke="#9a7658" stroke-width="2.5" stroke-linecap="round"/>
