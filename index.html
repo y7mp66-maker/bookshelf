@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的書房</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chocolate+Classical+Sans&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2b1d14 linear-gradient(#3a281b,#20150e);min-height:100vh;color:#f3e7d3;font-family:"Chocolate Classical Sans","Noto Sans TC",sans-serif}
+main{max-width:1000px;margin:auto;padding:20px 14px 60px}
+h1{margin:0 0 4px;letter-spacing:.2em}
+#info{font-size:13px;opacity:.75}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+input,select,button{font:inherit;font-size:14px;padding:8px 10px;border-radius:6px;border:1px solid #8a6a4a;background:#f6ecd9;color:#2b1d14}
+input{flex:1;min-width:160px}
+h2{font-size:18px;margin:26px 0 8px}
+.case{border:12px solid transparent;border-bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='224'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.11' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.04 0 0 0 0 0.01 2.2 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),linear-gradient(#4a3020,#3a2417) padding-box,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='224'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.09 0.004' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.04 0 0 0 0 0.01 2.2 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),linear-gradient(90deg,#8a5a34,#6e4526 50%,#8a5a34) border-box;box-shadow:inset 0 14px 22px #0007,0 10px 26px #0009;border-radius:6px 6px 0 0}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:3px;padding:0 8px 14px;row-gap:14px;background:repeating-linear-gradient(to bottom,transparent 0 210px,#d09a6655 210px 212px,transparent 212px 224px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='224'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.11' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.04 0 0 0 0 0.01 2.2 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),repeating-linear-gradient(to bottom,transparent 0 210px,#96643a 210px 219px,#5a3821 219px 224px)}
+.slot{height:210px;display:flex;align-items:flex-end}
+.spine{font-family:inherit;border:0;border-radius:3px 3px 0 0;padding:10px 0;writing-mode:vertical-rl;text-orientation:mixed;overflow:hidden;color:#fff8ea;text-shadow:none;box-shadow:inset 4px 0 6px #fff2,inset -5px 0 8px #0006;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.spine span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-height:135px;letter-spacing:.08em}
+.spine small{font-size:10px;opacity:.8;max-height:50px;overflow:hidden;white-space:nowrap}
+.face{width:122px;height:172px;padding:0;border:0;background:none;cursor:pointer;margin:0 6px;box-shadow:4px 0 10px #0008}
+.cover{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
+.cloth{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:16px 10px;color:#fff8ea;border-radius:3px;border-left:6px solid #0004;font-size:14px;overflow:hidden}
+button:focus-visible{outline:3px solid #ffd27a}
+dialog{border:0;border-radius:10px;padding:20px;width:min(340px,92vw);background:#f6ecd9;color:#2b1d14;text-align:center}
+dialog::backdrop{background:#000a}
+dialog .pic{width:170px;height:240px;margin:auto}
+dialog p{margin:6px 0;font-size:14px}
+a.go{display:inline-block;margin:8px;padding:8px 16px;background:#6b4428;color:#fff;border-radius:6px;text-decoration:none}
+h1,h2,h3,strong{font-weight:400;font-synthesis:none}
+.cloth strong{font-size:16px;line-height:1.5;letter-spacing:.04em}
+</style></head><body><main>
+<h1>我的書房</h1><div id="info">載入中…</div>
+<div class="bar"><input id="q" type="search" placeholder="搜尋書名或作者" aria-label="搜尋書名或作者">
+<select id="s" aria-label="排序方式"><option value="">試算表順序</option><option value="title">依書名</option><option value="author">依作者</option><option value="new">最近讀完</option></select></div>
+<div id="lib"></div></main>
+<dialog id="d"></dialog>
+<script>
+const CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vTn2saSZeR5FYOYEksMvQWFon-rDc8SXUSEay4Iswq3UTLN_qtQFwXLZbImkVn1XW2jH4JwzxNSSGBy/pub?gid=0&single=true&output=csv";
+const BACKUP=[{"書名": "孤島的來訪者", "作者": "方丈貴惠", "開始閱讀日期": "2022/9/2", "結束閱讀日期": "2026/1/8", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "偵探AI的現實深度學習", "作者": "早坂吝", "開始閱讀日期": "2026/1/1", "結束閱讀日期": "2026/1/9", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "絕叫", "作者": "葉真中顯", "開始閱讀日期": "2026/1/4", "結束閱讀日期": "2026/1/4", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "賜給名偵探甜美的死亡", "作者": "方丈貴惠", "開始閱讀日期": "2026/1/9", "結束閱讀日期": "2026/1/17", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "移工築起的地下社會：跨國勞動在臺灣", "作者": "簡永達", "開始閱讀日期": "2026/1/10", "結束閱讀日期": "2026/1/18", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "奶茶聯盟", "作者": "华志堅", "開始閱讀日期": "2026/1/18", "結束閱讀日期": "2026/1/21", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "湖底村異聞錄", "作者": "洪碩鴻", "開始閱讀日期": "2026/1/30", "結束閱讀日期": "2026/2/3", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "這世界太複雜，還好我們有小精靈", "作者": "窩塔", "開始閱讀日期": "2026/2/4", "結束閱讀日期": "2026/2/4", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "戀家的人：五個獨居女子的溫暖家居生活", "作者": "井田千秋", "開始閱讀日期": "2026/2/4", "結束閱讀日期": "2026/2/4", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "汙穢的聖地巡禮", "作者": "背筋", "開始閱讀日期": "2026/2/4", "結束閱讀日期": "2026/2/11", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "居家布置的心理法則", "作者": "高原美由紀", "開始閱讀日期": "2025/2/13", "結束閱讀日期": "2026/2/14", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "雖然想死，但還是想吃辣炒年糕", "作者": "白洗嬉", "開始閱讀日期": "2026/2/14", "結束閱讀日期": "2026/2/19", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "我所眷戀的家", "作者": "井田千秋", "開始閱讀日期": "2026/2/20", "結束閱讀日期": "2026/2/21", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "群王之夢", "作者": "艾瑞克．湯普森", "開始閱讀日期": "2026/3/23", "結束閱讀日期": "2026/3/28", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "地緣政治 Vol.3", "作者": "明白文化", "開始閱讀日期": "2026/3/29", "結束閱讀日期": "2026/4/3", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "月光石", "作者": "威爾基．科林斯", "開始閱讀日期": "2026/4/7", "結束閱讀日期": "2026/4/7", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "浪潮", "作者": "陶德．史崔賽", "開始閱讀日期": "2026/4/24", "結束閱讀日期": "2026/4/24", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "好好吃教室", "作者": "劉昭儀", "開始閱讀日期": "2026/4/2", "結束閱讀日期": "2026/4/24", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "朗夜", "作者": "崔恩榮", "開始閱讀日期": "2026/4/26", "結束閱讀日期": "2026/4/29", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "迷迭香的甜美氣息", "作者": "島田莊司", "開始閱讀日期": "2026/2/11", "結束閱讀日期": "2026/5/17", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "瘦瘦針革命", "作者": "艾咪・唐奈蘭", "開始閱讀日期": "2026/5/1", "結束閱讀日期": "2026/5/1", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "腦髓地獄", "作者": "夢野久作", "開始閱讀日期": "2026/5/10", "結束閱讀日期": "2026/5/11", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "少女地獄", "作者": "夢野久作", "開始閱讀日期": "2026/5/11", "結束閱讀日期": "2026/5/11", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "浮動世界", "作者": "提子墨", "開始閱讀日期": "2026/4/24", "結束閱讀日期": "2026/5/12", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "大英博物館給世界的藝術課", "作者": "程珺", "開始閱讀日期": "2026/4/29", "結束閱讀日期": "2026/5/28", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "終焉之栞(1)", "作者": "スズム", "開始閱讀日期": "2026/8/23", "結束閱讀日期": "2026/08/27", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "一人份幸福部屋", "作者": "Mame", "開始閱讀日期": "2026/8/29", "結束閱讀日期": "2026/08/29", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "無敵之人", "作者": "柳廣司", "開始閱讀日期": "2026/9/4", "結束閱讀日期": "2026/9/12", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "幀破：執念無明", "作者": "夜透紫", "開始閱讀日期": "2026/9/13", "結束閱讀日期": "2026/9/15", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "金雀枝莊殺人事件", "作者": "今邑彩", "開始閱讀日期": "2026/9/16", "結束閱讀日期": "2026/9/16", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "象首迷宮", "作者": "白井智之", "開始閱讀日期": "2026/9/6", "結束閱讀日期": "2026/9/19", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "刀與傘", "作者": "伊吹亞門", "開始閱讀日期": "2026/9/16", "結束閱讀日期": "2026/9/21", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "詭地圖", "作者": "雨穴", "開始閱讀日期": "2026/9/21", "結束閱讀日期": "2026/9/23", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "行走的亡者", "作者": "三津田信三", "開始閱讀日期": "2026/9/23", "結束閱讀日期": "2026/9/25", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "推理", "展示": "FALSE", "封面網址": "https://cdn.readmoo.com/cover/bf/a747k58_460x580.jpg?v=1762412474", "感想連結": ""}, {"書名": "白夜行", "作者": "東野圭吾", "開始閱讀日期": "2026/9/22", "結束閱讀日期": "2026/10/1", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "推理", "展示": "FALSE", "封面網址": "https://cdn.readmoo.com/cover/bb/gicbk98_460x580.jpg?v=1705307908", "感想連結": ""}, {"書名": "臺灣政治有意思！若林正丈的臺灣民主化現場", "作者": "若林正丈", "開始閱讀日期": "2025/11/11", "結束閱讀日期": "2026/10/4", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "https://cdn.readmoo.com/cover/qh/kmzpvfo_460x580.jpg?v=1745221448", "感想連結": ""}, {"書名": "子狐們的災園", "作者": "三津田信三", "開始閱讀日期": "2026/9/25", "結束閱讀日期": "2026/10/7", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "推理", "展示": "FALSE", "封面網址": "https://cdn.readmoo.com/cover/fk/bagbmhc_460x580.jpg?v=1762412432", "感想連結": ""}, {"書名": "環遊世界八十天", "作者": "儒勒．凡爾納", "開始閱讀日期": "2026/10/9", "結束閱讀日期": "2026/10/16", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "https://cdn.readmoo.com/cover/ha/l8ieokl_460x580.jpg?v=1614516140", "感想連結": ""}, {"書名": "為什麼繁體字比簡體字好", "作者": "趙干干", "開始閱讀日期": "2026/10/11", "結束閱讀日期": "2026/10/16", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "", "感想連結": ""}, {"書名": "昨年", "作者": "卡蘿．克萊兒．柏克", "開始閱讀日期": "2026/10/8", "結束閱讀日期": "2026/10/22", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "https://cdn.readmoo.com/cover/61/c1c3gae_460x580.jpg?v=1788230117", "感想連結": ""}, {"書名": "成為「新二代」：多元文化與地緣政治下的跨國婚姻子女", "作者": "藍佩嘉", "開始閱讀日期": "2026/10/17", "結束閱讀日期": "2026/10/29", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "https://cdn.readmoo.com/cover/5f/f79ag51_460x580.jpg?v=1758781454", "感想連結": ""}, {"書名": "臺灣族群史解謎：揭開平埔、外省、客家、福佬的歷史謎團", "作者": "葉高華", "開始閱讀日期": "2026/10/30", "結束閱讀日期": "2026/10/30", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "https://cdn.readmoo.com/cover/iq/cfegpqk_460x580.jpg?v=1722334661", "感想連結": ""}, {"書名": "不要去找北投那間房子", "作者": "K", "開始閱讀日期": "2026/10/29", "結束閱讀日期": "2026/11/3", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "https://cdn.readmoo.com/cover/a6/3d7ei8l_460x580.jpg?v=1787048629", "感想連結": ""}, {"書名": "貓語教科書", "作者": "保羅‧葛立軻", "開始閱讀日期": "2026/11/26", "結束閱讀日期": "2026/11/26", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "TRUE", "封面網址": "https://cdn.readmoo.com/cover/be/gdafk5i_460x580.jpg?v=1794280265", "感想連結": ""}, {"書名": "射鵰英雄傳(一)", "作者": "金庸", "開始閱讀日期": "2026/11/10", "結束閱讀日期": "2026/11/29", "閱讀狀態": "已讀", "來源": "讀墨", "書櫃": "", "展示": "FALSE", "封面網址": "https://cdn.readmoo.com/cover/76/ff18h5d_460x580.jpg?v=1729652014", "感想連結": ""}, {"書名": "沉睡的殺手", "作者": "馬修．布萊克", "開始閱讀日期": "2026/12/24", "結束閱讀日期": "", "閱讀狀態": "閱讀中", "來源": "讀墨", "書櫃": "正在看", "展示": "TRUE", "封面網址": "https://cdn.readmoo.com/cover/qg/rffhvhj_460x580.jpg?v=1750731062", "感想連結": ""}, {"書名": "冰與血之歌", "作者": "史坦．林根", "開始閱讀日期": "2026/12/25", "結束閱讀日期": "", "閱讀狀態": "閱讀中", "來源": "讀墨", "書櫃": "正在看", "展示": "TRUE", "封面網址": "https://cdn.readmoo.com/cover/ec/7lfcn8k_460x580.jpg?v=1748358836", "感想連結": ""}];
+let books=[];
+const $=id=>document.getElementById(id);
+function parse(t){const R=[];let r=[],f="",q=false;t=t.replace(/^\uFEFF/,"");
+for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+else if(c=='"')q=true;else if(c==','){r.push(f);f=""}else if(c=='\n'){r.push(f);R.push(r);r=[];f=""}else if(c!='\r')f+=c}
+if(f||r.length){r.push(f);R.push(r)}
+const h=(R.shift()||[]).map(x=>x.trim());return R.map(x=>Object.fromEntries(h.map((k,i)=>[k,(x[i]||"").trim()])))}
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
+const colors=["#7d6460","#5f6d64","#5d6677","#7a6c55","#6c5d69","#5b6d70","#7f6d5c","#68695d"];
+const color=b=>colors[hash(b["書名"])%colors.length];
+const web=u=>/^https?:\/\//i.test(u||"");
+const days=b=>{const s=time(b["開始閱讀日期"]);if(!s)return 0;const e=time(b["結束閱讀日期"])||Date.now();return Math.max(1,Math.round((e-s)/864e5)+1)};
+const width=b=>{const d=days(b);return d?Math.round(30+Math.min(1,Math.log(d)/Math.log(60))*30):36};
+const tones={};
+function paint(t,c){const n=parseInt(c.slice(1),16),light=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255)>150;t.style.backgroundColor=c;t.style.color=light?"#2b1d14":"#fff8ea"}
+function tint(t,b){const own=b["書脊顏色"];if(/^#[0-9a-f]{6}$/i.test(own||""))return paint(t,own);const u=b["封面網址"];if(!web(u))return;
+tones[u]=tones[u]||new Promise(ok=>{const i=new Image();i.crossOrigin="anonymous";i.referrerPolicy="no-referrer";i.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=24;const x=c.getContext("2d");x.drawImage(i,0,0,24,24);const p=x.getImageData(0,0,24,24).data,G={};
+for(let k=0;k<p.length;k+=4){const r=p[k],g=p[k+1],bl=p[k+2],key=(r>>6)+","+(g>>6)+","+(bl>>6),w=1+(Math.max(r,g,bl)-Math.min(r,g,bl))/48;const q=G[key]=G[key]||[0,0,0,0];q[0]+=r*w;q[1]+=g*w;q[2]+=bl*w;q[3]+=w}
+const m=Object.values(G).sort((a,b)=>b[3]-a[3])[0];ok("#"+m.slice(0,3).map(v=>Math.round(v/m[3]).toString(16).padStart(2,"0")).join(""))}catch(e){ok(null)}};i.onerror=()=>ok(null);i.src=u+(u.includes("?")?"&":"?")+"tone=1"});
+tones[u].then(c=>{if(c)paint(t,c)})}
+function cloth(b){const c=el("div","cloth");c.style.background=color(b);c.append(el("strong","",b["書名"]),el("span","",b["作者"]));return c}
+function cover(b){if(!web(b["封面網址"]))return cloth(b);const i=el("img","cover");i.src=b["封面網址"];i.alt=b["書名"];i.referrerPolicy="no-referrer";i.onerror=()=>i.replaceWith(cloth(b));return i}
+function open(b){const d=$("d");d.textContent="";const p=el("div","pic");p.append(cover(b));d.append(p,el("h3","",b["書名"]),el("p","",b["作者"]));
+for(const k of ["閱讀狀態","來源","版本","開始閱讀日期","結束閱讀日期","評分"])if(b[k])d.append(el("p","",k+"："+b[k]));
+if(b["推薦短語"])d.append(el("p","",b["推薦短語"]));
+const u=b["感想連結"]||b["感想網址"];if(web(u)){const a=el("a","go","閱讀感想");a.href=u;a.target="_blank";a.rel="noopener";d.append(a)}
+const x=el("button","","關閉");x.onclick=()=>d.close();d.append(el("br"),x);d.showModal()}
+$("d").onclick=e=>{if(e.target===$("d"))$("d").close()};
+const time=s=>{const m=(s||"").split(/[\/-]/).map(Number);return m.length==3?new Date(m[0],m[1]-1,m[2]).getTime():0};
+const zh=new Intl.Collator("zh-Hant-u-co-stroke",{numeric:true});
+function render(){const q=$("q").value.trim().toLowerCase(),s=$("s").value;
+let list=books.filter(b=>(b["書名"]+b["作者"]).toLowerCase().includes(q));
+const n=b=>b["排序"]?Number(b["排序"]):Infinity;
+list.sort(s=="title"?(a,b)=>zh.compare(a["書名"],b["書名"]):s=="author"?(a,b)=>zh.compare(a["作者"],b["作者"]):s=="new"?(a,b)=>time(b["結束閱讀日期"])-time(a["結束閱讀日期"]):(a,b)=>n(a)==n(b)?0:n(a)-n(b));
+const G=new Map();for(const b of books){const k=b["書櫃"]||"未分類";if(!G.has(k))G.set(k,[])}
+for(const b of list)G.get(b["書櫃"]||"未分類").push(b);
+const rank=k=>k=="正在看"?0:k=="未分類"?2:1;
+const lib=$("lib");lib.textContent="";
+for(const [k,v] of [...G].sort((a,b)=>rank(a[0])-rank(b[0]))){if(!v.length)continue;
+const c=el("div","case"),sh=el("div","shelf");
+for(const b of v){const slot=el("div","slot"),face=/^(true|是|v)$/i.test(b["展示"]),t=el("button",face?"face":"spine");
+t.title=b["書名"];t.setAttribute("aria-label",b["書名"]+" "+b["作者"]);t.onclick=()=>open(b);
+if(face)t.append(cover(b));else{const h=hash(b["書名"]);t.style.cssText=`width:${width(b)}px;height:${180+h%27}px;background-color:${color(b)}`;tint(t,b);t.append(el("span","",b["書名"]),el("small","",b["作者"]))}
+slot.append(t);sh.append(slot)}
+c.append(sh);lib.append(el("h2","",k+"（"+v.length+"）"),c)}
+if(!list.length)lib.textContent="找不到符合的書。"}
+$("q").oninput=$("s").onchange=render;
+fetch(CSV,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Google 回應代碼 "+r.status);return r.text()}).then(t=>{const a=parse(t).filter(b=>b["書名"]);if(!a.length)throw new Error("讀到內容，但找不到「書名」欄，請檢查第一列");books=a;$("info").textContent="共 "+a.length+" 本"}).catch(e=>{books=BACKUP;const why=e.name=="TypeError"?"瀏覽器無法連線到試算表":e.message;$("info").textContent="共 "+BACKUP.length+" 本（目前讀不到試算表，顯示 2026/12/26 的備份）。原因："+why+"。開啟方式："+location.protocol}).finally(render);
+</script></body></html>
