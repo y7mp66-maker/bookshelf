@@ -51,7 +51,7 @@ h1,#info,h2{width:fit-content;background:#1c140ea6;border-radius:6px;padding:2px
 <div class="bar"><input id="q" type="search" placeholder="搜尋書名或作者" aria-label="搜尋書名或作者">
 <select id="s" aria-label="排序方式"><option value="">試算表順序</option><option value="title">依書名</option><option value="author">依作者</option><option value="new">最近讀完</option></select></div>
 <div id="lib"></div></main>
-<button id="owl" type="button" aria-pressed="false" aria-label="顯示借閱書櫃" title="借閱書櫃" hidden>
+<button id="owl" type="button" aria-pressed="false" aria-label="顯示隱藏書櫃" title="隱藏書櫃" hidden>
 <svg viewBox="-10 0 130 122" aria-hidden="true">
 <g class="branch"><path d="M122 100 C92 103 60 108 -6 107" fill="none" stroke="#7a4f30" stroke-width="9" stroke-linecap="round"/><path d="M98 103 q6 12 18 14 M14 107 q-8 -6 -12 -14" fill="none" stroke="#7a4f30" stroke-width="4" stroke-linecap="round"/><path d="M118 118q-12 6 -19-4q11-8 19 4ZM1 92q-13-2-11-15q13 2 11 15Z" fill="#6f8260"/></g>
 <path d="M20 30 L16 6 L38 20 Q50 16 62 20 L84 6 L80 30 Q92 50 86 76 Q76 101 50 101 Q24 101 14 76 Q8 50 20 30Z" fill="#9a7658" stroke="#3a2417" stroke-width="3" stroke-linejoin="round"/>
@@ -87,7 +87,7 @@ if(!S.has(k)){const g=[];S.set(k,g);out.push(g)}S.get(k).push(b)}
 for(const g of S.values())g.sort((a,b)=>vol(a)==vol(b)?0:vol(a)-vol(b));
 return out}
 const toggled=new Set();
-let showLoan=false;const loan=k=>(k||"").includes("借");
+let showLoan=false;const HIDDEN=new Set();let useHidden=false;const loan=k=>useHidden?HIDDEN.has(k||"未分類"):(k||"").includes("借");
 const web=u=>/^https?:\/\//i.test(u||"");
 const days=b=>{const s=time(b["開始閱讀日期"]);if(!s)return 0;const e=time(b["結束閱讀日期"])||Date.now();return Math.max(1,Math.round((e-s)/864e5)+1)};
 const width=b=>{const d=days(b);return d?Math.round(30+Math.min(1,Math.log(d)/Math.log(60))*30):36};
@@ -116,7 +116,7 @@ const G=new Map();for(const b of books){const k=b["書櫃"]||"未分類";if(!G.h
 for(const b of list)G.get(b["書櫃"]||"未分類").push(b);
 const rank=k=>k in ORDER?ORDER[k]:k=="正在看"?1e9:k=="未分類"?3e9:2e9;
 const lib=$("lib");lib.textContent="";
-const has=[...G.keys()].some(loan),o=$("owl");o.hidden=!has;o.setAttribute("aria-pressed",showLoan);o.setAttribute("aria-label",showLoan?"隱藏借閱書櫃":"顯示借閱書櫃");
+const has=[...G.keys()].some(loan),o=$("owl");o.hidden=!has;o.setAttribute("aria-pressed",showLoan);o.setAttribute("aria-label",showLoan?"隱藏隱藏書櫃":"顯示隱藏書櫃");
 for(const [k,v] of [...G].sort((a,b)=>rank(a[0])-rank(b[0]))){if(!v.length||loan(k)&&!showLoan)continue;
 const c=el("div","case"),sh=el("div","shelf");
 for(const u of units(v).flatMap(g=>{if(g.length<2)return[{g}];const id=k+"|"+g[0]["系列"],openNow=g.some(b=>yes(b["展開"]))!=toggled.has(id);
@@ -132,5 +132,5 @@ c.append(sh);lib.append(el("h2","",k+"（"+v.length+"）"),c)}
 if(!list.some(b=>showLoan||!loan(b["書櫃"])))lib.textContent="找不到符合的書。"}
 $("owl").onclick=()=>{showLoan=!showLoan;render();if(showLoan){const h=[...document.querySelectorAll("#lib h2")].find(x=>loan(x.textContent));if(h)h.scrollIntoView({behavior:"smooth"})}};
 $("q").oninput=$("s").onchange=render;
-fetch(CSV,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Google 回應代碼 "+r.status);return r.text()}).then(t=>{const all=parse(t);for(const r of all){const n=parseFloat(r["書櫃順序"]);if(!isNaN(n))ORDER[r["書櫃"]||"未分類"]=n}const a=all.filter(b=>b["書名"]);if(!a.length)throw new Error("讀到內容，但找不到「書名」欄，請檢查第一列");books=a;$("info").textContent="共 "+a.length+" 本"}).catch(e=>{books=BACKUP;const why=e.name=="TypeError"?"瀏覽器無法連線到試算表":e.message;$("info").textContent="共 "+BACKUP.length+" 本（目前讀不到試算表，顯示 2026/12/26 的備份）。原因："+why+"。開啟方式："+location.protocol}).finally(render);
+fetch(CSV,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Google 回應代碼 "+r.status);return r.text()}).then(t=>{const all=parse(t);for(const r of all){const n=parseFloat(r["書櫃順序"]);if(!isNaN(n))ORDER[r["書櫃"]||"未分類"]=n}useHidden=all.length>0&&"隱藏" in all[0];for(const r of all)if(!r["書名"]&&yes(r["隱藏"]))HIDDEN.add(r["書櫃"]||"未分類");const a=all.filter(b=>b["書名"]);if(!a.length)throw new Error("讀到內容，但找不到「書名」欄，請檢查第一列");books=a;$("info").textContent="共 "+a.length+" 本"}).catch(e=>{books=BACKUP;const why=e.name=="TypeError"?"瀏覽器無法連線到試算表":e.message;$("info").textContent="共 "+BACKUP.length+" 本（目前讀不到試算表，顯示 2026/12/26 的備份）。原因："+why+"。開啟方式："+location.protocol}).finally(render);
 </script></body></html>
